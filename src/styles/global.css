@@ -1,0 +1,242 @@
+/* ============================================================
+   Artilicious — design system
+   Gallery-minimal · warm paper · elegant serif · subtle 3D
+   ============================================================ */
+
+:root {
+  --paper: #f3ede0;
+  --paper-2: #eae2d1;
+  --ink: #16130f;
+  --ink-soft: #4b453d;
+  --muted: #8b8377;
+  --line: #dcd2bf;
+  --clay: #b25c3b;
+  --clay-deep: #944827;
+
+  /* ---- Painterly palette — colours pulled from Pratheeksha's own work ----
+     Used as rotating accents so the site feels mixed by hand, not templated. */
+  --paint-sienna: #a85f38; /* oil dog portraits */
+  --paint-green: #5f6d49; /* acrylic landscapes */
+  --paint-blue: #4f6d8c; /* skies, the blue-eyed boy */
+  --paint-gold: #c19a3f; /* liquid-gold / gold-leaf pours */
+  --paint-plum: #96455e; /* sunsets, the marble heart */
+
+  --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --hand: 'Caveat', 'Segoe Script', cursive; /* the artist's own handwriting */
+
+  --maxw: 1240px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Lenis smooth-scroll compatibility */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-weight: 400;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* Canvas texture — a fine woven grain so the page feels like primed canvas */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(0deg, rgba(120, 100, 70, 0.05) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(120, 100, 70, 0.05) 0 1px, transparent 1px 3px);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+}
+
+::selection {
+  background: var(--clay);
+  color: var(--paper);
+}
+
+/* ---- layout ---- */
+.wrap {
+  width: 100%;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5vw, 64px);
+  position: relative;
+  z-index: 2;
+}
+
+/* Eyebrow labels, hand-written — the little notes an artist scribbles in a margin.
+   (Replaces the tracked-uppercase micro-label every template ships with.) */
+.eyebrow {
+  font-family: var(--hand);
+  font-size: 1.5rem;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--paint-sienna);
+  font-weight: 600;
+}
+
+/* ---- buttons ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.95em 1.6em;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  transition: transform 0.5s var(--ease), background 0.4s var(--ease),
+    color 0.4s var(--ease), box-shadow 0.5s var(--ease);
+  will-change: transform;
+}
+
+.btn--solid {
+  background: var(--ink);
+  color: var(--paper);
+}
+.btn--solid:hover {
+  background: var(--clay-deep);
+  box-shadow: 0 18px 40px -18px rgba(148, 72, 39, 0.7);
+}
+
+.btn--ghost {
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.btn--ghost:hover {
+  border-color: var(--ink);
+}
+
+/* ---- custom cursor ---- */
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: difference;
+}
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  background: #fff;
+}
+.cursor-ring {
+  width: 34px;
+  height: 34px;
+  border: 1px solid #fff;
+  transition: width 0.3s var(--ease), height 0.3s var(--ease),
+    background 0.3s var(--ease);
+}
+.cursor-ring.is-hover {
+  width: 58px;
+  height: 58px;
+  background: rgba(255, 255, 255, 0.12);
+}
+@media (hover: none), (pointer: coarse) {
+  .cursor-dot,
+  .cursor-ring {
+    display: none;
+  }
+}
+
+/* Motion-safety: respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ============================================================
+   PAINTERLY LAYER — the hand-made identity
+   Brush underlines, canvas framing, rotating paint accents.
+   Everything below is additive; delete this block to revert.
+   ============================================================ */
+
+/* A rough, hand-painted underline. Sits under a word like a brush stroke
+   dragged in one confident pass — not the hairline every portfolio uses. */
+.brushed {
+  position: relative;
+  display: inline-block;
+}
+.brushed::after {
+  content: '';
+  position: absolute;
+  left: -0.06em;
+  right: -0.06em;
+  bottom: -0.12em;
+  height: 0.34em;
+  background: no-repeat center / 100% 100%
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='18' viewBox='0 0 300 18'%3E%3Cpath d='M5 11 C55 4 95 14 150 9 S250 5 295 12' fill='none' stroke='%23a85f38' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+/* Signature line — the artist's name in her own hand */
+.signature {
+  font-family: var(--hand);
+  font-weight: 600;
+  color: var(--paint-sienna);
+}
+.about__sign {
+  font-size: 2rem;
+  line-height: 1;
+  margin-top: 22px;
+}
