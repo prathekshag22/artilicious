@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import { site } from '../site.config.js'
 import Reveal from './Reveal.jsx'
 import CountUp from './CountUp.jsx'
+import ArtImage from './ArtImage.jsx'
 
 export default function About() {
   return (
@@ -44,9 +45,14 @@ export default function About() {
             viewport={{ once: true }}
             transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div
+            <ArtImage
+              art={{
+                id: 'studio',
+                slug: 'studio',
+                alt: `${site.artistName} at work in the studio`,
+              }}
               className="about__portrait-fill"
-              style={{ backgroundImage: "url('/artworks/my_studio_photo.jpg')" }}
+              sizes="(max-width: 820px) 100vw, 480px"
             />
           </motion.div>
         </Reveal>

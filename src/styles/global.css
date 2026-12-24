@@ -78,6 +78,30 @@ a {
   text-decoration: none;
 }
 
+/* Artwork images: a tiny blurred preview (set inline as the img's own
+   background) shows instantly; the real image paints over it. */
+.art-img {
+  background-size: cover;
+  background-position: center;
+  color: transparent; /* hide alt text flash while loading */
+}
+
+/* Visible keyboard focus everywhere (mouse users don't see it). */
+:focus-visible {
+  outline: 2px solid var(--clay);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
 button {
   font-family: inherit;
   cursor: pointer;

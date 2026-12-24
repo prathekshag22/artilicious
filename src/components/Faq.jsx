@@ -31,7 +31,7 @@ export default function Faq() {
   const [open, setOpen] = useState(0) // first question open by default
   if (!site.faqs?.length) return null
   return (
-    <section className="section faq">
+    <section id="faq" className="section faq">
       <div className="wrap faq__grid">
         <div>
           <Reveal>

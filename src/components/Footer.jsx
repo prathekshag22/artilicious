@@ -4,7 +4,7 @@ import Magnetic from './Magnetic.jsx'
 export default function Footer() {
   const { contact } = site
   return (
-    <footer className="footer">
+    <footer id="contact" className="footer">
       <div className="wrap">
         <div className="footer__top">
           <h2 className="footer__big">

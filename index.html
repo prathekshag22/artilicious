@@ -3,6 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href="%VITE_SITE_URL%/" />
+    <meta name="theme-color" content="#f3ede0" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
@@ -18,9 +20,13 @@
     />
     <meta
       property="og:image"
-      content="https://artilicious.netlify.app/artworks/dog_portrait_myfav_should_be_highlighted_on_top_or_somewhere.jpeg"
+      content="%VITE_SITE_URL%/og.jpg"
     />
-    <meta property="og:url" content="https://artilicious.netlify.app/" />
+    <meta property="og:url" content="%VITE_SITE_URL%/" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The Smiling Golden — oil portrait of a golden retriever by Pratheeksha" />
+    <meta property="og:site_name" content="Artilicious" />
     <meta name="twitter:card" content="summary_large_image" />
 
     <!-- Elegant gallery typography + a real handwriting hand for painterly accents -->
@@ -32,6 +38,21 @@
     />
 
     <title>Artilicious — Original Paintings & Sketches</title>
+
+    <!-- Tells Google who the artist is (shows up in search knowledge panels) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Pratheeksha",
+        "jobTitle": "Artist",
+        "description": "Dog portraits in oil, landscapes in acrylic — original paintings and custom commissions.",
+        "url": "%VITE_SITE_URL%/",
+        "image": "%VITE_SITE_URL%/og.jpg",
+        "brand": { "@type": "Brand", "name": "Artilicious" },
+        "sameAs": ["https://instagram.com/_.artilicious"]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

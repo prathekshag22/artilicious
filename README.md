@@ -36,23 +36,25 @@ Your name, tagline, about text, the big stat numbers, and your contact links
 - **`commissionSendVia`** — `'email'` or `'whatsapp'`: how commission requests reach you.
 - **`adminPasscode`** — the password for your private dashboard. **Change this.**
 
-### 2. Your artwork → `src/data/artworks.js`
-Each piece is one entry. To add a real painting:
-1. Drop the photo into `public/artworks/` (e.g. `public/artworks/bruno.jpg`)
-2. Add an entry and set `image: '/artworks/bruno.jpg'`
-3. Set `type` to `'painting'` or `'sketch'`
+### 2. Your artwork → `media/originals/` + `src/data/artworks.js`
+Full-size photos and clips live in **`media/originals/`** (not served to visitors).
+A script turns them into small, fast web versions in `public/artworks/`.
+
+To add a piece:
+1. Drop the photo into `media/originals/`, named after the piece — e.g. `bruno.jpg`
+   (a process/reveal clip with the same name, `bruno.mp4`, gets linked automatically)
+2. Run **`npm run media`** — makes 800px + 1600px WebP, a JPEG fallback,
+   compressed video, and a blur placeholder. Re-running only redoes changed files.
+3. Add an entry in `src/data/artworks.js` with `slug: 'bruno'`
 4. Your delivered commissions: set `sold: true` to show the "Sold" tag
 
-**Got short videos (reels / process clips)?** Even better:
-- Put the `.mp4` in the same folder and set `video: '/artworks/bruno.mp4'`
-- The clip **plays automatically when visitors hover** the card, and plays
-  large (with controls) when they click it
-- Keep clips short and under ~5 MB each so the site stays fast.
-  Instagram reels download as `.mp4` — if a clip is big, WhatsApp-ing it to
-  yourself is an easy way to get a smaller compressed copy.
+Video compression needs ffmpeg, installed locally only (keeps Vercel builds light):
+```bash
+npm install --no-save ffmpeg-static
+```
 
-Until you add photos, tasteful coloured placeholders are shown, so the site
-always looks finished.
+Every piece has its own shareable link: **`yoursite.com/?art=bruno`** opens it
+straight in the full view — handy for Instagram DMs and stories.
 
 ---
 
@@ -76,15 +78,17 @@ it on. That's perfect for a solo artist managing orders from one computer.
 
 ---
 
-## Going live (free hosting)
+## Going live (Vercel + your GoDaddy domain)
 
-Easiest option — **Netlify**:
-1. Run `npm run build`.
-2. Go to app.netlify.com → drag the `dist` folder onto the page.
-3. Done — you get a free `yourname.netlify.app` link.
+`vercel.json` is ready (build settings, caching, security headers, `/admin` kept out of Google).
 
-Or connect this folder to **Netlify/Vercel** via GitHub for auto-updates.
-Both `_redirects` and `vercel.json` are already included so `/admin` works.
+1. Push this repo to GitHub, then **vercel.com → Add New → Project → import it**. Deploys on every push.
+2. In Vercel → *Settings → Environment Variables*, set **`VITE_SITE_URL`** to your real domain
+   (e.g. `https://artilicious.in`). Link previews, sitemap and robots.txt all use it.
+3. In Vercel → *Settings → Domains*, add your domain. Vercel shows the exact DNS records
+   to add at GoDaddy (an `A` record for the bare domain, a `CNAME` for `www`).
+   Keep GoDaddy as your DNS if you use GoDaddy email — just add those records.
+   HTTPS is issued automatically.
 
 ---
 

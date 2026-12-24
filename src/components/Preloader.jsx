@@ -1,24 +1,39 @@
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { site } from '../site.config.js'
+import { lockScroll, unlockScroll } from '../lib/scroll.js'
 
 // Cinematic intro: brand name draws in over a dark curtain,
 // then the whole thing sweeps up to unveil the site.
+const SEEN_KEY = 'artilicious.intro.seen'
+
+// Play the intro only on the first visit of a session — not on reloads,
+// not for people arriving on a shared artwork link, not with reduced motion.
+function shouldPlay() {
+  try {
+    if (sessionStorage.getItem(SEEN_KEY)) return false
+    if (new URLSearchParams(window.location.search).has('art')) return false
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false
+    return true
+  } catch {
+    return false
+  }
+}
+
 export default function Preloader() {
-  const [done, setDone] = useState(false)
+  const [done, setDone] = useState(() => !shouldPlay())
 
   useEffect(() => {
-    // lock scrolling during the intro
-    document.body.style.overflow = 'hidden'
-    const t = setTimeout(() => {
-      setDone(true)
-      document.body.style.overflow = ''
-    }, 2100)
+    if (done) return
+    sessionStorage.setItem(SEEN_KEY, '1')
+    lockScroll()
+    const t = setTimeout(() => setDone(true), 2100)
     return () => {
       clearTimeout(t)
-      document.body.style.overflow = ''
+      unlockScroll()
     }
-  }, [])
+    // run once on mount; `done` flipping true triggers the cleanup above
+  }, [done])
 
   const letters = site.brandName.split('')
 

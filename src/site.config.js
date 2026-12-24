@@ -28,9 +28,10 @@ export const site = {
     { value: '100%', label: 'Hand-made' },
   ],
 
-  // Shown as a live badge in the hero — update it whenever your slots change.
-  // Leave '' to hide the badge.
-  availability: 'Taking new orders for September',
+  // Shown as a live badge in the hero and on the phone order bar.
+  // Avoid month names unless you'll keep it updated — a stale month looks
+  // like an abandoned shop. Leave '' to hide the badge.
+  availability: 'Commissions open · limited slots each month',
 
   // Kind words from happy customers. Swap these examples for real DMs/reviews
   // (ask your buyers — most will happily give a line!).
